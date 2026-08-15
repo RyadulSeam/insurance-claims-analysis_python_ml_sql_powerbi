@@ -1,0 +1,74 @@
+// ============================================================
+// INSURANCE CLAIMS ANALYSIS  – DAX Measures & Columns
+// Developed by: Ryadul Seam
+// ============================================================
+
+// ------------------------------------------------------------
+// Claim Performance KPIs
+// ------------------------------------------------------------
+
+Average Claim Amount = 
+AVERAGE(insurance_data_car[Claim Amount])
+
+Claim Frequency = 
+AVERAGE(insurance_data_car[Claim Freq])
+
+Total Claim Amount = 
+SUM(insurance_data_car[Claim Amount])
+
+Total Policies = 
+DISTINCTCOUNT(insurance_data_car[ID])
+
+// ------------------------------------------------------------
+// Demographic Distributions
+// ------------------------------------------------------------
+
+Claims Distribution – Female = 
+CALCULATE(
+    COUNTROWS(insurance_data_car), 
+    insurance_data_car[Gender] = "Female"
+)
+
+Claims Distribution – Male = 
+CALCULATE(
+    COUNTROWS(insurance_data_car), 
+    insurance_data_car[Gender] = "Male"
+)
+
+// ------------------------------------------------------------
+// Field Parameter & Dynamic Titles
+// ------------------------------------------------------------
+
+Select Measure = {
+    ("Total Claim Amount", NAMEOF('All Measures'[Total Claim Amount]), 0),
+    ("Total Policies", NAMEOF('All Measures'[Total Policies]), 1)
+}
+
+Signature = 
+"Developed by Ryadul Seam"
+
+// ------------------------------------------------------------
+// Calculated Columns
+// ------------------------------------------------------------
+
+Age Group = 
+SWITCH(
+    TRUE(),
+    insurance_data_car[Age] >= 66, "66-75",
+    insurance_data_car[Age] >= 56, "56-65",
+    insurance_data_car[Age] >= 46, "46-55",
+    insurance_data_car[Age] >= 36, "36-45",
+    insurance_data_car[Age] >= 26, "26-35",
+    insurance_data_car[Age] >= 15, "15-25",
+    "Unknown"
+)
+
+Kids Driving Category = 
+SWITCH(
+    TRUE(),
+    insurance_data_car[Kids Driving] = 0, "No Child Drivers",
+    insurance_data_car[Kids Driving] = 1, "1 Child Driver",
+    insurance_data_car[Kids Driving] = 2, "2 Child Drivers",
+    insurance_data_car[Kids Driving] = 3, "3+ Child Drivers",
+    "Unknown"
+)
